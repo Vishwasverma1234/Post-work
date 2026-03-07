@@ -1,27 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import './Nav-bar.css'
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
+import HomePage from "./HomePage.jsx";
+import JobSharePage from "./work.jsx";
+import JobsharePage from "./jobsharePage.jsx";
+import Login from "./pages/login.jsx";
+import Register from "./pages/register.jsx";
+import Chat from "./pages/chat.jsx";
+import Community from "./pages/community.jsx";
 
 function App() {
-  
-
   return (
-    <>
-       <nav className="navbar">
-      <div className="logo">LOGO</div>
-      <div className="links">
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-      </div>
-      <button>Login</button>
-    </nav>
- 
-   
-    </>
-  )
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/community" element={<Community />} />
+      <Route path="/chat" element={<Chat />} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/works" element={<JobSharePage />} />
+      <Route path="/sharejob" element={<JobsharePage />} />
+    </Routes>
+  );
 }
 
-export default App
+export default App;

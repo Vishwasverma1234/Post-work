@@ -1,96 +1,15 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
-
-
+import { useState, useEffect } from "react";
 
 
 const works = [
-  {
-    id: 1,
-    author: "Sofia Reyes",
-    role: "Illustrator",
-    title: "Neon Dreamscape",
-    category: "Digital Art",
-    likes: 284,
-    color: "#FF6B6B",
-    accent: "#FFE66D",
-    avatar: "SR",
-    tags: ["Illustration", "Neon", "Fantasy"],
-  },
-  {
-    id: 2,
-    author: "Marcus Obi",
-    role: "Photographer",
-    title: "Urban Solitude",
-    category: "Photography",
-    likes: 512,
-    color: "#4ECDC4",
-    accent: "#1A535C",
-    avatar: "MO",
-    tags: ["Street", "B&W", "Minimal"],
-  },
-  {
-    id: 3,
-    author: "Yuki Tanaka",
-    role: "Motion Designer",
-    title: "Fluid Forms",
-    category: "Animation",
-    likes: 391,
-    color: "#C77DFF",
-    accent: "#E0AAFF",
-    avatar: "YT",
-    tags: ["Motion", "3D", "Abstract"],
-  },
-  {
-    id: 4,
-    author: "Leila Hassan",
-    role: "UI Designer",
-    title: "Micro Moments",
-    category: "Product Design",
-    likes: 178,
-    color: "#F4845F",
-    accent: "#F7C59F",
-    avatar: "LH",
-    tags: ["UI", "Interaction", "System"],
-  },
-  {
-    id: 5,
-    author: "Diego Mora",
-    role: "Typographer",
-    title: "Letters Alive",
-    category: "Typography",
-    likes: 443,
-    color: "#06D6A0",
-    accent: "#118AB2",
-    avatar: "DM",
-    tags: ["Type", "Poster", "Kinetic"],
-  },
-  {
-    id: 6,
-    author: "Priya Sharma",
-    role: "Sculptor",
-    title: "Clay Cosmos",
-    category: "3D Art",
-    likes: 267,
-    color: "#FFB703",
-    accent: "#FB8500",
-    avatar: "PS",
-    tags: ["Sculpture", "Organic", "Texture"],
-  },
+  { id: 1, author: "Sofia Reyes", role: "Illustrator", title: "Neon Dreamscape", category: "Digital Art", likes: 284, color: "#B07D4E", avatar: "SR", tags: ["Illustration", "Neon", "Fantasy"] },
+  { id: 2, author: "Marcus Obi", role: "Photographer", title: "Urban Solitude", category: "Photography", likes: 512, color: "#4E7D78", avatar: "MO", tags: ["Street", "B&W", "Minimal"] },
+  { id: 3, author: "Yuki Tanaka", role: "Motion Designer", title: "Fluid Forms", category: "Animation", likes: 391, color: "#6B5EA8", avatar: "YT", tags: ["Motion", "3D", "Abstract"] },
+  { id: 4, author: "Leila Hassan", role: "UI Designer", title: "Micro Moments", category: "Product Design", likes: 178, color: "#A85E5E", avatar: "LH", tags: ["UI", "Interaction", "System"] },
+  { id: 5, author: "Diego Mora", role: "Typographer", title: "Letters Alive", category: "Typography", likes: 443, color: "#4E7A5E", avatar: "DM", tags: ["Type", "Poster", "Kinetic"] },
+  { id: 6, author: "Priya Sharma", role: "Sculptor", title: "Clay Cosmos", category: "3D Art", likes: 267, color: "#A8895E", avatar: "PS", tags: ["Sculpture", "Organic", "Texture"] },
 ];
-
-const FloatingOrb = ({ style }) => (
-  <div
-    style={{
-      position: "absolute",
-      borderRadius: "50%",
-      filter: "blur(80px)",
-      opacity: 0.15,
-      pointerEvents: "none",
-      ...style,
-    }}
-  />
-);
 
 const WorkCard = ({ work, index }) => {
   const [hovered, setHovered] = useState(false);
@@ -109,163 +28,112 @@ const WorkCard = ({ work, index }) => {
       onMouseLeave={() => setHovered(false)}
       style={{
         background: hovered
-          ? `linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)`
-          : "rgba(255,255,255,0.03)",
-        border: `1px solid ${hovered ? work.color : "rgba(255,255,255,0.08)"}`,
-        borderRadius: "20px",
-        padding: "0",
-        cursor: "pointer",
-        transform: hovered ? "translateY(-8px) scale(1.02)" : "translateY(0) scale(1)",
-        transition: "all 0.4s cubic-bezier(0.23, 1, 0.32, 1)",
-        animationDelay: `${index * 0.1}s`,
-        animation: "fadeSlideUp 0.6s ease forwards",
-        opacity: 0,
+          ? "linear-gradient(160deg, #ffffff 0%, #F7F3EE 100%)"
+          : "linear-gradient(160deg, #FDFAF7 0%, #F5F0EA 100%)",
+        border: `1px solid ${hovered ? work.color + "88" : "#DDD5C8"}`,
+        borderRadius: "12px",
         overflow: "hidden",
-        boxShadow: hovered ? `0 20px 60px ${work.color}30` : "0 4px 20px rgba(0,0,0,0.3)",
+        cursor: "pointer",
+        transform: hovered ? "translateY(-5px)" : "translateY(0)",
+        transition: "all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1)",
+        boxShadow: hovered
+          ? `0 20px 50px rgba(0,0,0,0.13), 0 0 0 1px ${work.color}22`
+          : "0 2px 8px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05)",
+        animationDelay: `${index * 0.07}s`,
+        animation: "cardIn 0.55s ease forwards",
+        opacity: 0,
       }}
     >
-      {/* Card Top – Color Block */}
-      <div
-        style={{
-          background: `linear-gradient(135deg, ${work.color}44 0%, ${work.accent}22 100%)`,
-          height: "160px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          style={{
-            width: "80px",
-            height: "80px",
-            borderRadius: "50%",
-            background: `linear-gradient(135deg, ${work.color}, ${work.accent})`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "28px",
-            fontWeight: "900",
-            color: "#fff",
-            fontFamily: "'Playfair Display', serif",
-            boxShadow: `0 0 40px ${work.color}66`,
-            transform: hovered ? "scale(1.1) rotate(5deg)" : "scale(1) rotate(0deg)",
-            transition: "transform 0.4s cubic-bezier(0.23, 1, 0.32, 1)",
-          }}
-        >
-          {work.avatar}
+      {/* Colored header area */}
+      <div style={{
+        background: `linear-gradient(135deg, ${work.color}18 0%, ${work.color}08 100%)`,
+        borderBottom: `1px solid ${work.color}22`,
+        padding: "22px 24px 18px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div style={{
+            width: "42px", height: "42px", borderRadius: "10px",
+            background: `linear-gradient(135deg, ${work.color}33, ${work.color}55)`,
+            border: `1.5px solid ${work.color}66`,
+            display: "flex", alignItems: "center", justifyContent: "center",
+            fontSize: "13px", fontWeight: "700", color: work.color,
+            fontFamily: "'DM Sans', sans-serif", flexShrink: 0,
+            boxShadow: `0 2px 8px ${work.color}22`,
+          }}>
+            {work.avatar}
+          </div>
+          <div>
+            <div style={{ fontSize: "14px", fontWeight: "600", color: "#1C1714", fontFamily: "'DM Sans', sans-serif" }}>
+              {work.author}
+            </div>
+            <div style={{ fontSize: "11px", color: "#8A7F74", fontFamily: "'DM Sans', sans-serif", marginTop: "1px" }}>
+              {work.role}
+            </div>
+          </div>
         </div>
-        <div
-          style={{
-            position: "absolute",
-            top: "12px",
-            right: "14px",
-            background: `${work.color}33`,
-            border: `1px solid ${work.color}55`,
-            borderRadius: "20px",
-            padding: "4px 12px",
-            fontSize: "10px",
-            letterSpacing: "1.5px",
-            textTransform: "uppercase",
-            color: work.color,
-            fontFamily: "'Space Mono', monospace",
-          }}
-        >
+        <span style={{
+          fontSize: "9px", letterSpacing: "1.5px", textTransform: "uppercase",
+          color: work.color, fontFamily: "'DM Sans', sans-serif", fontWeight: "700",
+          background: `${work.color}18`, border: `1px solid ${work.color}33`,
+          padding: "4px 10px", borderRadius: "20px",
+        }}>
           {work.category}
-        </div>
+        </span>
       </div>
 
-      {/* Card Body */}
-      <div style={{ padding: "20px 22px 22px" }}>
-        <h3
-          style={{
-            margin: "0 0 4px",
-            fontSize: "20px",
-            fontWeight: "700",
-            color: "#fff",
-            fontFamily: "'Playfair Display', serif",
-            letterSpacing: "-0.3px",
-          }}
-        >
+      {/* Body */}
+      <div style={{ padding: "20px 24px 22px" }}>
+        <h3 style={{
+          margin: "0 0 10px", fontSize: "21px", fontWeight: "700",
+          color: "#1C1714", fontFamily: "'Cormorant Garamond', serif",
+          letterSpacing: "-0.4px", lineHeight: "1.2",
+        }}>
           {work.title}
         </h3>
-        <p
-          style={{
-            margin: "0 0 14px",
-            fontSize: "13px",
-            color: "rgba(255,255,255,0.45)",
-            fontFamily: "'Space Mono', monospace",
-          }}
-        >
-          by {work.author} · {work.role}
-        </p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "18px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", marginBottom: "18px" }}>
           {work.tags.map((tag) => (
-            <span
-              key={tag}
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                borderRadius: "6px",
-                padding: "3px 10px",
-                fontSize: "11px",
-                color: "rgba(255,255,255,0.55)",
-                fontFamily: "'Space Mono', monospace",
-              }}
-            >
+            <span key={tag} style={{
+              background: "#EDE8E1", border: "1px solid #DDD5C8",
+              borderRadius: "4px", padding: "3px 9px",
+              fontSize: "10px", color: "#6B6259", fontFamily: "'DM Sans', sans-serif",
+              letterSpacing: "0.3px", fontWeight: "500",
+            }}>
               {tag}
             </span>
           ))}
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <button
-            onClick={handleLike}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              background: liked ? `${work.color}22` : "transparent",
-              border: `1px solid ${liked ? work.color : "rgba(255,255,255,0.15)"}`,
-              borderRadius: "30px",
-              padding: "6px 14px",
-              cursor: "pointer",
-              color: liked ? work.color : "rgba(255,255,255,0.5)",
-              fontSize: "13px",
-              fontFamily: "'Space Mono', monospace",
-              transition: "all 0.3s ease",
-              transform: liked ? "scale(1.05)" : "scale(1)",
-            }}
-          >
-            <span style={{ fontSize: "16px" }}>{liked ? "❤️" : "🤍"}</span>
+        <div style={{ height: "1px", background: "linear-gradient(to right, #DDD5C8, transparent)", marginBottom: "16px" }} />
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <button onClick={handleLike} style={{
+            display: "flex", alignItems: "center", gap: "6px",
+            background: liked ? `${work.color}14` : "transparent",
+            border: `1px solid ${liked ? work.color + "44" : "transparent"}`,
+            borderRadius: "20px", padding: "5px 10px 5px 8px",
+            cursor: "pointer", color: liked ? work.color : "#A09589",
+            fontSize: "13px", fontFamily: "'DM Sans', sans-serif",
+            transition: "all 0.2s ease",
+          }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
             {likeCount}
           </button>
-
-          <button
-            style={{
-              background: `linear-gradient(135deg, ${work.color}, ${work.accent})`,
-              border: "none",
-              borderRadius: "30px",
-              padding: "7px 18px",
-              cursor: "pointer",
-              color: "#fff",
-              fontSize: "12px",
-              fontFamily: "'Space Mono', monospace",
-              fontWeight: "700",
-              letterSpacing: "0.5px",
-              opacity: hovered ? 1 : 0.8,
-              transition: "all 0.3s ease",
-            }}
-          >
-            View Work →
+          <button style={{
+            background: hovered ? work.color : "transparent",
+            border: `1px solid ${hovered ? work.color : "#C8BFB5"}`,
+            borderRadius: "6px", padding: "7px 16px", cursor: "pointer",
+            color: hovered ? "#fff" : "#4A4039",
+            fontSize: "11px", fontFamily: "'DM Sans', sans-serif",
+            fontWeight: "600", letterSpacing: "0.8px",
+            textTransform: "uppercase", transition: "all 0.25s ease",
+          }}>
+            View Work
           </button>
         </div>
       </div>
@@ -275,7 +143,6 @@ const WorkCard = ({ work, index }) => {
 
 export default function HomePage() {
   const [scrollY, setScrollY] = useState(0);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [filter, setFilter] = useState("All");
 
   const categories = ["All", "Digital Art", "Photography", "Animation", "Product Design", "Typography", "3D Art"];
@@ -283,395 +150,383 @@ export default function HomePage() {
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
-    const handleMouse = (e) => setMousePos({ x: e.clientX, y: e.clientY });
     window.addEventListener("scroll", handleScroll);
-    window.addEventListener("mousemove", handleMouse);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("mousemove", handleMouse);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#0a0a12",
-        color: "#fff",
-        fontFamily: "'Space Mono', monospace",
-        overflowX: "hidden",
-      }}
-    >
+    <div style={{
+      minHeight: "100vh",
+      background: "#EDE8E0",
+      color: "#1C1714",
+      fontFamily: "'DM Sans', sans-serif",
+      position: "relative",
+    }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
 
-        @keyframes fadeSlideUp {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes cardIn {
+          from { opacity: 0; transform: translateY(22px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
-        @keyframes pulse {
-          0%, 100% { transform: scale(1); }
-          50% { transform: scale(1.05); }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(16px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
-        @keyframes rotate {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes floatOrb {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-30px); }
-        }
-        @keyframes slideIn {
-          from { opacity: 0; transform: translateX(-20px); }
-          to { opacity: 1; transform: translateX(0); }
+        @keyframes fadeInRight {
+          from { opacity: 0; transform: translateX(20px); }
+          to   { opacity: 1; transform: translateX(0); }
         }
         * { box-sizing: border-box; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0a12; }
-        ::-webkit-scrollbar-thumb { background: #4ECDC4; border-radius: 3px; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #DDD5C8; }
+        ::-webkit-scrollbar-thumb { background: #B07D4E; border-radius: 3px; }
+        .nav-link {
+          color: #6B6259; text-decoration: none; font-size: 13px;
+          letter-spacing: 0.3px; transition: color 0.2s ease;
+          font-family: 'DM Sans', sans-serif; font-weight: 500;
+        }
+        .nav-link:hover { color: #1C1714; }
+
+        /* Background texture pattern */
+        .bg-texture {
+          position: fixed; inset: 0; pointer-events: none; z-index: 0;
+          background-image:
+            radial-gradient(ellipse at 20% 10%, rgba(176,125,78,0.12) 0%, transparent 55%),
+            radial-gradient(ellipse at 85% 20%, rgba(107,94,168,0.07) 0%, transparent 45%),
+            radial-gradient(ellipse at 60% 80%, rgba(78,125,120,0.08) 0%, transparent 50%),
+            radial-gradient(ellipse at 5% 90%, rgba(176,125,78,0.06) 0%, transparent 40%);
+        }
+        .bg-grain {
+          position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.035;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+          background-size: 180px;
+        }
+        .content { position: relative; z-index: 1; }
       `}</style>
 
-      {/* Ambient orbs */}
-      <FloatingOrb
-        style={{
-          width: "600px", height: "600px",
-          background: "#4ECDC4",
-          top: "10%", left: "-10%",
-          animation: "floatOrb 8s ease-in-out infinite",
-        }}
-      />
-      <FloatingOrb
-        style={{
-          width: "400px", height: "400px",
-          background: "#C77DFF",
-          top: "30%", right: "-5%",
-          animation: "floatOrb 10s ease-in-out infinite reverse",
-        }}
-      />
-      <FloatingOrb
-        style={{
-          width: "300px", height: "300px",
-          background: "#FF6B6B",
-          bottom: "20%", left: "40%",
-          animation: "floatOrb 7s ease-in-out infinite",
-        }}
-      />
+      {/* Background layers */}
+      <div className="bg-texture" />
+      <div className="bg-grain" />
 
-      {/* Navbar */}
-      <nav
-        style={{
+      <div className="content">
+
+        {/* ── NAVBAR ── */}
+        <nav style={{
           position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
           display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "0 5%",
-          height: "72px",
-          background: scrollY > 50 ? "rgba(10,10,18,0.92)" : "transparent",
-          backdropFilter: scrollY > 50 ? "blur(20px)" : "none",
-          borderBottom: scrollY > 50 ? "1px solid rgba(255,255,255,0.07)" : "none",
-          transition: "all 0.4s ease",
-        }}
-      >
-        {/* Logo */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", animation: "slideIn 0.6s ease forwards" }}>
-          <div
-            style={{
-              width: "40px", height: "40px",
-              background: "linear-gradient(135deg, #4ECDC4, #C77DFF)",
-              borderRadius: "12px",
+          padding: "0 6%", height: "68px",
+          background: scrollY > 40
+            ? "rgba(237,232,224,0.92)"
+            : "rgba(237,232,224,0.4)",
+          backdropFilter: "blur(20px)",
+          borderBottom: `1px solid ${scrollY > 40 ? "#CCC5BA" : "rgba(180,168,155,0.3)"}`,
+          transition: "all 0.3s ease",
+        }}>
+          {/* Logo */}
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div style={{
+              width: "34px", height: "34px",
+              background: "linear-gradient(135deg, #1C1714, #2E2620)",
+              borderRadius: "8px",
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: "18px", fontWeight: "900",
-              color: "#fff",
-              fontFamily: "'Playfair Display', serif",
-              boxShadow: "0 0 20px #4ECDC466",
-              animation: "pulse 3s ease-in-out infinite",
-            }}
-          >
-            W
+              boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
+            }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="7" height="7" rx="1" fill="#C4A882"/>
+                <rect x="14" y="3" width="7" height="7" rx="1" fill="#C4A882" opacity="0.45"/>
+                <rect x="3" y="14" width="7" height="7" rx="1" fill="#C4A882" opacity="0.3"/>
+                <rect x="14" y="14" width="7" height="7" rx="1" fill="#C4A882" opacity="0.7"/>
+              </svg>
+            </div>
+            <span style={{
+              fontSize: "21px", fontWeight: "700",
+              fontFamily: "'Cormorant Garamond', serif",
+              letterSpacing: "0.2px", color: "#1C1714",
+            }}>
+              Workfolio
+            </span>
           </div>
-          <span
-            style={{
-              fontSize: "22px", fontWeight: "700",
-              fontFamily: "'Playfair Display', serif",
-              letterSpacing: "-0.5px",
-              background: "linear-gradient(135deg, #fff, #4ECDC4)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Workfolio
-          </span>
-        </div>
 
-        {/* Nav Links */}
-        <div style={{ display: "flex", gap: "32px", alignItems: "center" }}>
-          {["Explore", "Categories", "Artists", "About"].map((link) => (
-            <a
-              key={link}
-              href="#"
+          {/* Links */}
+          <div style={{ display: "flex", gap: "36px", alignItems: "center" }}>
+            {["Explore", "Categories", "Artists", "About"].map((link) => (
+              <a key={link} href="#" className="nav-link">{link}</a>
+            ))}
+          </div>
+
+          {/* Auth */}
+          <div style={{ display: "flex", gap: "10px" }}>
+            <Link to="/login">
+            <button
               style={{
-                color: "rgba(255,255,255,0.55)",
-                textDecoration: "none",
-                fontSize: "13px",
-                letterSpacing: "0.5px",
-                transition: "color 0.2s ease",
+                background: "rgba(255,255,255,0.5)",
+                border: "1px solid #C8BFB5", borderRadius: "8px",
+                padding: "8px 20px", color: "#3D3530",
+                fontFamily: "'DM Sans', sans-serif", fontSize: "13px",
+                fontWeight: "500", cursor: "pointer", letterSpacing: "0.2px",
+                transition: "all 0.2s ease", backdropFilter: "blur(8px)",
               }}
-              onMouseEnter={(e) => (e.target.style.color = "#4ECDC4")}
-              onMouseLeave={(e) => (e.target.style.color = "rgba(255,255,255,0.55)")}
+              onMouseEnter={(e) => { e.target.style.background = "#fff"; e.target.style.borderColor = "#9A8E84"; }}
+              onMouseLeave={(e) => { e.target.style.background = "rgba(255,255,255,0.5)"; e.target.style.borderColor = "#C8BFB5"; }}
             >
-              {link}
-            </a>
-          ))}
-          <button
-            style={{
-              background: "linear-gradient(135deg, #4ECDC4, #C77DFF)",
-              border: "none",
-              borderRadius: "30px",
-              padding: "9px 22px",
-              color: "#fff",
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "13px",
-              fontWeight: "700",
-              cursor: "pointer",
-              letterSpacing: "0.5px",
-            }}
-          >
-            Post Work
-          </button>
+              Login
+            </button>
+            </Link>
+            <Link to="/community">
+            <button
+              style={{
+                background: "rgba(255,255,255,0.5)",
+                border: "1px solid #C8BFB5", borderRadius: "8px",
+                padding: "8px 20px", color: "#3D3530",
+                fontFamily: "'DM Sans', sans-serif", fontSize: "13px",
+                fontWeight: "500", cursor: "pointer", letterSpacing: "0.2px",
+                transition: "all 0.2s ease", backdropFilter: "blur(8px)",
+              }}
+              onMouseEnter={(e) => { e.target.style.background = "#fff"; e.target.style.borderColor = "#9A8E84"; }}
+              onMouseLeave={(e) => { e.target.style.background = "rgba(255,255,255,0.5)"; e.target.style.borderColor = "#C8BFB5"; }}
+            >
+              Community
+            </button>
+            </Link>
+
+            <Link to="/register">
+            <button
+              style={{
+                background: "linear-gradient(135deg, #1C1714, #2E2620)",
+                border: "1px solid #1C1714", borderRadius: "8px",
+                padding: "8px 20px", color: "#F5EFE6",
+                fontFamily: "'DM Sans', sans-serif", fontSize: "13px",
+                fontWeight: "500", cursor: "pointer", letterSpacing: "0.2px",
+                transition: "all 0.2s ease",
+                boxShadow: "0 2px 8px rgba(0,0,0,0.18)",
+              }}
+              onMouseEnter={(e) => { e.target.style.background = "linear-gradient(135deg, #B07D4E, #C49060)"; e.target.style.borderColor = "#B07D4E"; }}
+              onMouseLeave={(e) => { e.target.style.background = "linear-gradient(135deg, #1C1714, #2E2620)"; e.target.style.borderColor = "#1C1714"; }}
+            >
+              Register
+            </button>
+            </Link>
+          </div>
+        </nav>
+
+        {/* ── HERO ── */}
+        <section style={{
+          padding: "148px 6% 80px",
+          maxWidth: "1400px", margin: "0 auto",
+          display: "grid", gridTemplateColumns: "1.1fr 0.9fr",
+          gap: "64px", alignItems: "center",
+        }}>
+          {/* Left */}
+          <div style={{ animation: "fadeIn 0.7s ease forwards" }}>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "24px" }}>
+              <div style={{ width: "24px", height: "2px", background: "#B07D4E", borderRadius: "1px" }} />
+              <span style={{ fontSize: "11px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#B07D4E", fontWeight: "600" }}>
+                Creative Community
+              </span>
+            </div>
+
+            <h1 style={{
+              fontSize: "clamp(46px, 5.8vw, 80px)", fontWeight: "700",
+              fontFamily: "'Cormorant Garamond', serif", lineHeight: "1.06",
+              letterSpacing: "-2px", color: "#1C1714", marginBottom: "22px",
+            }}>
+              Where Great<br />
+              <em style={{ color: "#B07D4E", fontStyle: "italic" }}>Work</em> Finds<br />
+              Its Audience
+            </h1>
+
+            <p style={{
+              fontSize: "16px", color: "#6B6259", lineHeight: "1.8",
+              maxWidth: "430px", marginBottom: "38px",
+            }}>
+              Discover, share, and celebrate the creative work of artists,
+              designers, and makers worldwide. A professional home for your portfolio.
+            </p>
+
+            <div style={{ display: "flex", gap: "12px" }}>
+              <Link to="/works">
+                <button
+                  style={{
+                    background: "linear-gradient(135deg, #1C1714, #2E2620)",
+                    border: "none", borderRadius: "8px",
+                    padding: "14px 30px", color: "#F5EFE6", fontSize: "13px",
+                    fontFamily: "'DM Sans', sans-serif", fontWeight: "600",
+                    cursor: "pointer", letterSpacing: "0.8px", textTransform: "uppercase",
+                    transition: "all 0.25s ease",
+                    boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
+                  }}
+                  onMouseEnter={(e) => { e.target.style.background = "linear-gradient(135deg, #B07D4E, #C49060)"; e.target.style.boxShadow = "0 6px 20px rgba(176,125,78,0.35)"; }}
+                  onMouseLeave={(e) => { e.target.style.background = "linear-gradient(135deg, #1C1714, #2E2620)"; e.target.style.boxShadow = "0 4px 16px rgba(0,0,0,0.2)"; }}
+                >
+                  Explore Works
+                </button>
+              </Link>
+              <Link to="/sharejob">
+                <button
+                  style={{
+                    background: "rgba(255,255,255,0.55)",
+                    border: "1px solid #C8BFB5", borderRadius: "8px",
+                    padding: "14px 30px", color: "#3D3530", fontSize: "13px",
+                    fontFamily: "'DM Sans', sans-serif", fontWeight: "600",
+                    cursor: "pointer", letterSpacing: "0.8px", textTransform: "uppercase",
+                    transition: "all 0.25s ease", backdropFilter: "blur(8px)",
+                  }}
+                  onMouseEnter={(e) => { e.target.style.background = "#fff"; e.target.style.borderColor = "#9A8E84"; }}
+                  onMouseLeave={(e) => { e.target.style.background = "rgba(255,255,255,0.55)"; e.target.style.borderColor = "#C8BFB5"; }}
+                >
+                  Share Yours
+                </button>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right — stats card */}
+          <div style={{ animation: "fadeInRight 0.7s ease 0.18s forwards", opacity: 0 }}>
+            <div style={{
+              background: "linear-gradient(160deg, rgba(255,255,255,0.75) 0%, rgba(245,240,234,0.85) 100%)",
+              border: "1px solid rgba(200,191,181,0.7)",
+              borderRadius: "16px", padding: "40px 40px",
+              boxShadow: "0 8px 40px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
+              backdropFilter: "blur(16px)",
+            }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "24px" }}>
+                <div style={{ width: "36px", height: "3px", background: "#B07D4E", borderRadius: "2px" }} />
+                <span style={{ fontSize: "10px", letterSpacing: "2px", textTransform: "uppercase", color: "#B07D4E", fontWeight: "700" }}>
+                  Platform Stats
+                </span>
+              </div>
+
+              <p style={{ fontSize: "14px", color: "#8A7F74", lineHeight: "1.7", marginBottom: "28px" }}>
+                Trusted by thousands of creative professionals across the globe.
+              </p>
+
+              {[["12K+", "Works Posted", "#B07D4E"], ["4.8K", "Active Artists", "#4E7D78"], ["92K", "Monthly Views", "#6B5EA8"]].map(([num, label, accent], i) => (
+                <div key={label}>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 0" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: accent }} />
+                      <span style={{ fontSize: "12px", color: "#8A7F74", letterSpacing: "0.8px", textTransform: "uppercase", fontWeight: "500" }}>{label}</span>
+                    </div>
+                    <span style={{ fontSize: "28px", fontWeight: "700", fontFamily: "'Cormorant Garamond', serif", color: "#1C1714", letterSpacing: "-1px" }}>{num}</span>
+                  </div>
+                  {i < 2 && <div style={{ height: "1px", background: "linear-gradient(to right, #DDD5C8, transparent)" }} />}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── SECTION HEADER ── */}
+        <div style={{ padding: "0 6%", maxWidth: "1400px", margin: "0 auto 28px", display: "flex", alignItems: "center", gap: "20px" }}>
+          <h2 style={{
+            fontSize: "26px", fontFamily: "'Cormorant Garamond', serif",
+            fontWeight: "700", letterSpacing: "-0.5px", color: "#1C1714", whiteSpace: "nowrap",
+          }}>
+            Featured Works
+          </h2>
+          <div style={{ flex: 1, height: "1px", background: "linear-gradient(to right, #C8BFB5, transparent)" }} />
         </div>
-      </nav>
 
-      {/* Hero */}
-      <section
-        style={{
-          paddingTop: "180px",
-          paddingBottom: "100px",
-          textAlign: "center",
-          position: "relative",
-        }}
-      >
-        <div
-          style={{
-            display: "inline-block",
-            background: "rgba(78,205,196,0.12)",
-            border: "1px solid rgba(78,205,196,0.3)",
-            borderRadius: "30px",
-            padding: "6px 18px",
-            fontSize: "11px",
-            letterSpacing: "2px",
-            textTransform: "uppercase",
-            color: "#4ECDC4",
-            marginBottom: "28px",
-            animation: "fadeSlideUp 0.6s ease forwards",
-          }}
-        >
-          ✦ Creative Community Platform
-        </div>
-
-        <h1
-          style={{
-            fontSize: "clamp(52px, 8vw, 100px)",
-            fontWeight: "900",
-            fontFamily: "'Playfair Display', serif",
-            margin: "0 0 20px",
-            lineHeight: "1.05",
-            letterSpacing: "-2px",
-            animation: "fadeSlideUp 0.7s ease forwards",
-            animationDelay: "0.1s",
-            opacity: 0,
-          }}
-        >
-          Where Great{" "}
-          <span
-            style={{
-              background: "linear-gradient(135deg, #4ECDC4, #C77DFF, #FF6B6B)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Work
-          </span>
-          <br />
-          Lives Forever
-        </h1>
-
-        <p
-          style={{
-            fontSize: "18px",
-            color: "rgba(255,255,255,0.45)",
-            maxWidth: "520px",
-            margin: "0 auto 44px",
-            lineHeight: "1.7",
-            animation: "fadeSlideUp 0.7s ease forwards",
-            animationDelay: "0.2s",
-            opacity: 0,
-          }}
-        >
-          Discover, share, and celebrate the creative work of artists, designers, and makers worldwide.
-        </p>
-
-        <div
-          style={{
-            display: "flex", gap: "14px", justifyContent: "center",
-            animation: "fadeSlideUp 0.7s ease forwards",
-            animationDelay: "0.3s",
-            opacity: 0,
-          }}
-        >
-         <Link to="/works">
-        <button
-          style={{
-            background: "linear-gradient(135deg, #4ECDC4, #C77DFF)",
-            border: "none",
-            borderRadius: "50px",
-            padding: "16px 36px",
-            color: "#fff",
-            fontSize: "15px",
-            fontFamily: "'Space Mono', monospace",
-            fontWeight: "700",
-            cursor: "pointer",
-            boxShadow: "0 10px 40px rgba(78,205,196,0.35)",
-            letterSpacing: "0.5px",
-          }}
-        >
-          Explore Works →
-        </button>
-      </Link>
-          <button
-            style={{
-              background: "transparent",
-              border: "1px solid rgba(255,255,255,0.2)",
-              borderRadius: "50px",
-              padding: "16px 36px",
-              color: "#fff", fontSize: "15px",
-              fontFamily: "'Space Mono', monospace",
-              cursor: "pointer",
-              letterSpacing: "0.5px",
-            }}
-          >
-            Share Yours
-          </button>
-        </div>
-
-        {/* Stats */}
-        <div
-          style={{
-            display: "flex", justifyContent: "center", gap: "60px",
-            marginTop: "72px",
-            animation: "fadeSlideUp 0.7s ease forwards",
-            animationDelay: "0.4s", opacity: 0,
-          }}
-        >
-          {[["12K+", "Works Posted"], ["4.8K", "Artists"], ["92K", "Monthly Views"]].map(([num, label]) => (
-            <div key={label} style={{ textAlign: "center" }}>
-              <div
+        {/* ── FILTER BAR ── */}
+        <div style={{ padding: "0 6%", maxWidth: "1400px", margin: "0 auto 36px" }}>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
                 style={{
-                  fontSize: "32px", fontWeight: "900",
-                  fontFamily: "'Playfair Display', serif",
-                  background: "linear-gradient(135deg, #fff, #4ECDC4)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
+                  background: filter === cat
+                    ? "linear-gradient(135deg, #1C1714, #2E2620)"
+                    : "rgba(255,255,255,0.5)",
+                  border: `1px solid ${filter === cat ? "#1C1714" : "#C8BFB5"}`,
+                  borderRadius: "6px", padding: "7px 16px",
+                  color: filter === cat ? "#F5EFE6" : "#6B6259",
+                  cursor: "pointer", fontSize: "11px",
+                  fontFamily: "'DM Sans', sans-serif", fontWeight: "600",
+                  letterSpacing: "0.8px", textTransform: "uppercase",
+                  transition: "all 0.2s ease",
+                  backdropFilter: "blur(8px)",
+                  boxShadow: filter === cat ? "0 2px 8px rgba(0,0,0,0.15)" : "none",
+                }}
+                onMouseEnter={(e) => {
+                  if (filter !== cat) { e.target.style.background = "#fff"; e.target.style.borderColor = "#9A8E84"; e.target.style.color = "#1C1714"; }
+                }}
+                onMouseLeave={(e) => {
+                  if (filter !== cat) { e.target.style.background = "rgba(255,255,255,0.5)"; e.target.style.borderColor = "#C8BFB5"; e.target.style.color = "#6B6259"; }
                 }}
               >
-                {num}
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* ── CARDS GRID ── */}
+        <section style={{ padding: "0 6% 90px", maxWidth: "1400px", margin: "0 auto" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "22px" }}>
+            {filtered.map((work, i) => (
+              <WorkCard key={work.id} work={work} index={i} />
+            ))}
+          </div>
+        </section>
+
+        {/* ── CTA BANNER ── */}
+        <section style={{ padding: "0 6% 90px", maxWidth: "1400px", margin: "0 auto" }}>
+          <div style={{
+            background: "linear-gradient(135deg, #1C1714 0%, #2A2118 50%, #1C1714 100%)",
+            borderRadius: "16px", padding: "64px 60px",
+            display: "grid", gridTemplateColumns: "1fr auto",
+            alignItems: "center", gap: "40px",
+            boxShadow: "0 16px 60px rgba(0,0,0,0.2)",
+            border: "1px solid rgba(255,255,255,0.06)",
+            position: "relative", overflow: "hidden",
+          }}>
+            {/* Subtle background accent */}
+            <div style={{
+              position: "absolute", top: "-60px", right: "200px",
+              width: "300px", height: "300px",
+              background: "radial-gradient(circle, rgba(176,125,78,0.12) 0%, transparent 70%)",
+              pointerEvents: "none",
+            }} />
+            <div>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "18px" }}>
+                <div style={{ width: "20px", height: "2px", background: "#B07D4E", borderRadius: "1px" }} />
+                <span style={{ fontSize: "10px", letterSpacing: "2.5px", textTransform: "uppercase", color: "#B07D4E", fontWeight: "700" }}>
+                  Join Workfolio
+                </span>
               </div>
-              <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.4)", marginTop: "4px", letterSpacing: "1px" }}>
-                {label}
-              </div>
+              <h2 style={{
+                fontSize: "clamp(28px, 3.5vw, 46px)", fontFamily: "'Cormorant Garamond', serif",
+                fontWeight: "700", color: "#F5EFE6", letterSpacing: "-1px",
+                lineHeight: "1.1", marginBottom: "12px",
+              }}>
+                Ready to show the world<br />
+                <em style={{ fontStyle: "italic", color: "#C4A882" }}>your work?</em>
+              </h2>
+              <p style={{ color: "rgba(245,239,230,0.45)", fontSize: "15px", lineHeight: "1.65" }}>
+                Join thousands of creators who share their work every day.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Filter Bar */}
-      <section style={{ padding: "0 5% 50px" }}>
-        <div
-          style={{
-            display: "flex", gap: "10px", flexWrap: "wrap",
-            justifyContent: "center", marginBottom: "16px",
-          }}
-        >
-          {categories.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setFilter(cat)}
               style={{
-                background: filter === cat
-                  ? "linear-gradient(135deg, #4ECDC4, #C77DFF)"
-                  : "rgba(255,255,255,0.05)",
-                border: `1px solid ${filter === cat ? "transparent" : "rgba(255,255,255,0.1)"}`,
-                borderRadius: "30px",
-                padding: "8px 20px",
-                color: filter === cat ? "#fff" : "rgba(255,255,255,0.5)",
-                cursor: "pointer",
-                fontSize: "12px",
-                fontFamily: "'Space Mono', monospace",
-                letterSpacing: "0.5px",
-                transition: "all 0.3s ease",
+                background: "linear-gradient(135deg, #B07D4E, #C49060)",
+                border: "none", borderRadius: "10px",
+                padding: "16px 36px", color: "#fff", fontSize: "13px",
+                fontFamily: "'DM Sans', sans-serif", fontWeight: "700",
+                cursor: "pointer", letterSpacing: "0.8px", textTransform: "uppercase",
+                whiteSpace: "nowrap", transition: "all 0.25s ease",
+                boxShadow: "0 4px 20px rgba(176,125,78,0.4)",
               }}
+              onMouseEnter={(e) => { e.target.style.transform = "translateY(-2px)"; e.target.style.boxShadow = "0 8px 28px rgba(176,125,78,0.5)"; }}
+              onMouseLeave={(e) => { e.target.style.transform = "translateY(0)"; e.target.style.boxShadow = "0 4px 20px rgba(176,125,78,0.4)"; }}
             >
-              {cat}
+              Start Posting Free
             </button>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* Cards Grid */}
-      <section style={{ padding: "0 5% 120px" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-            gap: "24px",
-            maxWidth: "1200px",
-            margin: "0 auto",
-          }}
-        >
-          {filtered.map((work, i) => (
-            <WorkCard key={work.id} work={work} index={i} />
-          ))}
-        </div>
-      </section>
-
-      {/* CTA Footer Banner */}
-      <section
-        style={{
-          margin: "0 5% 80px",
-          background: "linear-gradient(135deg, rgba(78,205,196,0.15), rgba(199,125,255,0.15))",
-          border: "1px solid rgba(78,205,196,0.2)",
-          borderRadius: "24px",
-          padding: "60px 40px",
-          textAlign: "center",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
-        <h2
-          style={{
-            fontSize: "clamp(28px, 4vw, 48px)",
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: "900",
-            margin: "0 0 16px",
-            letterSpacing: "-1px",
-          }}
-        >
-          Ready to show the world your work?
-        </h2>
-        <p style={{ color: "rgba(255,255,255,0.45)", marginBottom: "32px", fontSize: "15px" }}>
-          Join thousands of creators who share their work on Workfolio every day.
-        </p>
-        <button
-          style={{
-            background: "linear-gradient(135deg, #4ECDC4, #C77DFF)",
-            border: "none", borderRadius: "50px",
-            padding: "16px 40px",
-            color: "#fff", fontSize: "15px",
-            fontFamily: "'Space Mono', monospace",
-            fontWeight: "700", cursor: "pointer",
-            boxShadow: "0 10px 40px rgba(78,205,196,0.4)",
-          }}
-        >
-          Start Posting Free →
-        </button>
-      </section>
+      </div>
     </div>
   );
 }
